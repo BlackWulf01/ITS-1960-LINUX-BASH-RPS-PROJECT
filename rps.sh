@@ -9,7 +9,7 @@ echo "==============================="
 echo "Prepare to battle the computer!"
 
 ######################################
-# 9. command substitution
+# 2. command substitution
 ######################################
 
 game_date=$(date "+%m/%d/%Y %H:%M:%S")
@@ -17,7 +17,7 @@ game_date=$(date "+%m/%d/%Y %H:%M:%S")
 echo "Battle started: $game_date"
 
 ######################################
-# 2. Initialize scores
+# 3. Initialize scores
 ######################################
 
 player_score=0
@@ -27,7 +27,7 @@ total_games=0
 ties=0
 
 ######################################
-# 10. Terminal color variables
+# 4. Terminal color variables
 ######################################
 
 GREEN='\033[0;32m'
@@ -36,7 +36,7 @@ YELLOW='\033[0;33m'
 RESET='\033[0m'
 
 ######################################
-# 3. Game loop and Player menu
+# 5. Game loop and Player menu
 ######################################
 
 while true; do
@@ -58,7 +58,7 @@ while true; do
 	fi
 
 ######################################
-# 4. Player choice validation
+# 6. Player choice validation
 ######################################
 
 case "$player_choice" in
@@ -80,7 +80,7 @@ esac
 echo "You chose: $player"
 
 ######################################
-# 5. Random computer selection
+# 7. Random computer selection
 ######################################
 
 computer_choice=$((RANDOM % 3 + 1))
@@ -99,7 +99,7 @@ esac
 echo "Computer chose: $computer"
 
 ######################################
-# 6. Determine the winner
+# 8. Determine the winner
 ######################################
 
 if [[ "$player" == "$computer" ]]; then
@@ -137,7 +137,7 @@ else
 fi
 
 ######################################
-# 12. Win streak tracking
+# 9. Win streak tracking
 ######################################
 
 if [[ $win_streak -ge 3 ]]; then
@@ -147,7 +147,7 @@ fi
 echo "Current win streak: $win_streak"
 
 ######################################
-# 7. Display current scores
+# 10. Display current scores
 ######################################
 
 ((total_games++))
@@ -162,7 +162,7 @@ echo "==============================="
 done
 
 ######################################
-# 8. Display final scores
+# 11. Display final scores
 ######################################
 
 echo ""
@@ -185,7 +185,7 @@ else
 fi
 
 ######################################
-# 13. Game stats
+# 12. Game stats
 ######################################
 
 if [[ $total_games -gt 0 ]]; then

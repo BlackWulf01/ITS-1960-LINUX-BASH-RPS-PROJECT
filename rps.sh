@@ -49,7 +49,9 @@ while true; do
 	echo "Q) Quit"
 	echo ""
 
-	read -p "Your choice: " player_choice
+	if ! read -r -p "Your choice: " player_choice; then
+		break
+	fi
 
 	if [[ "$player_choice" == "q" || "$player_choice" == "Q" ]]; then
 		break
@@ -70,7 +72,7 @@ case "$player_choice" in
 		player="Scissors"
 		;;
 	*)
-		echo "invalid choice. Please try again."
+		echo "Invalid choice. Please try again."
 		continue
 		;;
 esac
@@ -182,8 +184,6 @@ else
 
 fi
 
-echo "Thanks for playing Bash Battle!"
-
 ######################################
 # 13. Game stats
 ######################################
@@ -202,6 +202,6 @@ echo "Total games: $total_games"
 echo "Wins: $player_score"
 echo "Losses: $computer_score"
 echo "Ties: $ties"
-echo "win percentage: $win_percentage%"
+echo "Win percentage: $win_percentage%"
 echo "================================"
-
+echo "Thanks for playing Bash Battle!"

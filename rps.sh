@@ -99,24 +99,29 @@ echo "Computer chose: $computer"
 
 if [[ "$player" == "$computer" ]]; then
 	echo -e "${YELLOW}It's a tie!${RESET}"
+	echo "Computer: A worthy opponent... for now."
 
 elif [[ "$player" == "Rock" && "$computer" == "Scissors" ]]; then
 	echo "Rock crushes Scissors!"
 	echo -e "${GREEN}You win!${RESET}"
+	echo "Computer: You got lucky! My CPU was distracted."
 	((player_score++))
 
 elif [[ "$player" == "Paper" && "$computer" == "Rock" ]]; then
 	echo "Paper covers Rock!"
 	echo -e "${GREEN}You win!${RESET}"
+	echo "Computer: You got lucky! My CPU was distracted."
 	((player_score++))
 
 elif [[ "$player" == "Scissors" && "$computer" == "Paper" ]]; then
 	echo "Scissors cut Paper!"
 	echo -e "${GREEN}You win!${RESET}"
+	echo "Computer: You got lucky! My CPU was distracted."
 	((player_score++))
 
 else
 	echo -e "${RED}The computer wins!${RESET}"
+	echo "Computer: Imagine losing to a BASH script!"
 	((computer_score++))
 
 fi

@@ -23,6 +23,8 @@ echo "Battle started: $game_date"
 player_score=0
 computer_score=0
 win_streak=0
+total_games=0
+ties=0
 
 ######################################
 # 10. Terminal color variables
@@ -102,6 +104,7 @@ if [[ "$player" == "$computer" ]]; then
 	echo -e "${YELLOW}It's a tie!${RESET}"
 	echo "Computer: A worthy opponent... for now."
 	win_streak=0
+	((ties++))
 
 elif [[ "$player" == "Rock" && "$computer" == "Scissors" ]]; then
 	echo "Rock crushes Scissors!"
@@ -145,6 +148,8 @@ echo "Current win streak: $win_streak"
 # 7. Display current scores
 ######################################
 
+((total_games++))
+
 echo ""
 echo "==============================="
 echo "Score:"
@@ -178,4 +183,25 @@ else
 fi
 
 echo "Thanks for playing Bash Battle!"
+
+######################################
+# 13. Game stats
+######################################
+
+if [[ $total_games -gt 0 ]]; then
+	win_percentage=$((player_score * 100 / total_games))
+else
+	win_percentage=0
+fi
+
+echo ""
+echo "================================"
+echo "        GAME STATISTICS         "
+echo "================================"
+echo "Total games: $total_games"
+echo "Wins: $player_score"
+echo "Losses: $computer_score"
+echo "Ties: $ties"
+echo "win percentage: $win_percentage%"
+echo "================================"
 

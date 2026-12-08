@@ -10,8 +10,10 @@ echo "Prepare to battle the computer!"
 ######################################
 # 2. Initialize scores
 ######################################
+
 player_score=0
 computer_score=0
+
 ######################################
 # 3. Game loop and Player menu
 ######################################
@@ -31,6 +33,47 @@ while true; do
 	if [[ "$player_choice" == "q" || "$player_choice" == "Q" ]]; then
 		break
 	fi
+
+######################################
+# 4. Player choice validation
+######################################
+
+case "$player_choice" in
+	1)
+		player="Rock"
+		;;
+	2)
+		player="Paper"
+		;;
+	3)
+		player="Scissors"
+		;;
+	*)
+		echo "invalid choice. Please try again."
+		continue
+		;;
+esac
+
+echo "You chose: $player"
+
+######################################
+# 5. Random computer selection
+######################################
+
+computer_choice=$((RANDOM % 3 + 1))
+case "$computer_choice" in
+	1)
+		computer="Rock"
+		;;
+	2)
+		computer="Paper"
+		;;
+	3)
+		computer="Scissors"
+		;;
+esac
+
+echo "Computer chose: $computer"
 
 done
 

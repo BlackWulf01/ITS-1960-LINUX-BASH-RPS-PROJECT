@@ -24,6 +24,15 @@ player_score=0
 computer_score=0
 
 ######################################
+# 10. Terminal color variables
+######################################
+
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+YELLOW='\033[0;33m'
+RESET='\033[0m'
+
+######################################
 # 3. Game loop and Player menu
 ######################################
 
@@ -89,25 +98,25 @@ echo "Computer chose: $computer"
 ######################################
 
 if [[ "$player" == "$computer" ]]; then
-	echo "It's a tie!"
+	echo -e "${YELLOW}It's a tie!${RESET}"
 
 elif [[ "$player" == "Rock" && "$computer" == "Scissors" ]]; then
 	echo "Rock crushes Scissors!"
-	echo "You win!"
+	echo -e "${GREEN}You win!${RESET}"
 	((player_score++))
 
 elif [[ "$player" == "Paper" && "$computer" == "Rock" ]]; then
 	echo "Paper covers Rock!"
-	echo "You win!"
+	echo -e "${GREEN}You win!${RESET}"
 	((player_score++))
 
 elif [[ "$player" == "Scissors" && "$computer" == "Paper" ]]; then
 	echo "Scissors cut Paper!"
-	echo "You win!"
+	echo -e "${GREEN}You win!${RESET}"
 	((player_score++))
 
 else
-	echo "The computer wins!"
+	echo -e "${RED}The computer wins!${RESET}"
 	((computer_score++))
 
 fi

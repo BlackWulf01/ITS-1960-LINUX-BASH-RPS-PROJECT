@@ -116,3 +116,28 @@ echo "==============================="
 
 done
 
+######################################
+# 8. Display final scores
+######################################
+
+echo ""
+echo "==============================="
+echo "         FINAL SCORE           "
+echo "==============================="
+echo "Player: $player_score"
+echo "Computer: $computer_score"
+echo "==============================="
+
+if [[ $player_score -gt $computer_score ]]; then
+	echo "You are the Bash Battle Champion!!"
+
+elif [[ $player_score -lt $computer_score ]]; then
+	echo "The computer is victorious!"
+
+else
+	echo "The battle ends in a draw!"
+
+fi
+
+echo "Thanks for playing Bash Battle!"
+

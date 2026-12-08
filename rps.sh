@@ -3,10 +3,19 @@
 # 1. Welcome message
 ######################################
 echo "==============================="
-echo "        BASH BATTLE!"
-echo "    Rock, Paper, Scissors"
+echo "         BASH BATTLE!          "
+echo "     Rock, Paper, Scissors     "
 echo "==============================="
 echo "Prepare to battle the computer!"
+
+######################################
+# 9. command substitution
+######################################
+
+game_date=$(date "+%m/%d/%Y %H:%M:%S")
+
+echo "Battle started: $game_date"
+
 ######################################
 # 2. Initialize scores
 ######################################

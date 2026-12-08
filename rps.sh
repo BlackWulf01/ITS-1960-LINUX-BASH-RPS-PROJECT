@@ -75,5 +75,31 @@ esac
 
 echo "Computer chose: $computer"
 
+######################################
+# 6. Determine the winner
+######################################
+
+if [[ "$player" == "$computer" ]]; then
+	echo "It's a tie!"
+
+elif [[ "$player" == "Rock" && "$computer" == "Scissors" ]]; then
+	echo "Rock crushes Scissors!"
+	echo "You win!"
+
+elif [[ "$player" == "Paper" && "$computer" == "Rock" ]]; then
+	echo "Paper covers Rock!"
+	echo "You win!"
+
+elif [[ "$player" == "Scissors" && "$computer" == "Paper" ]]; then
+	echo "Scissors cut Paper!"
+	echo "You win!"
+
+else
+	echo "The computer wins!"
+
+fi
+
+
+
 done
 

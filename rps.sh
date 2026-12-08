@@ -2,10 +2,10 @@
 ######################################
 # 1. Welcome message
 ######################################
-echo "=============================="
+echo "==============================="
 echo "        BASH BATTLE!"
 echo "    Rock, Paper, Scissors"
-echo "=============================="
+echo "==============================="
 echo "Prepare to battle the computer!"
 ######################################
 # 2. Initialize scores
@@ -85,21 +85,34 @@ if [[ "$player" == "$computer" ]]; then
 elif [[ "$player" == "Rock" && "$computer" == "Scissors" ]]; then
 	echo "Rock crushes Scissors!"
 	echo "You win!"
+	((player_score++))
 
 elif [[ "$player" == "Paper" && "$computer" == "Rock" ]]; then
 	echo "Paper covers Rock!"
 	echo "You win!"
+	((player_score++))
 
 elif [[ "$player" == "Scissors" && "$computer" == "Paper" ]]; then
 	echo "Scissors cut Paper!"
 	echo "You win!"
+	((player_score++))
 
 else
 	echo "The computer wins!"
+	((computer_score++))
 
 fi
 
+######################################
+# 7. Display current scores
+######################################
 
+echo ""
+echo "==============================="
+echo "Score:"
+echo "Player: $player_score"
+echo "Computer: $computer_score"
+echo "==============================="
 
 done
 

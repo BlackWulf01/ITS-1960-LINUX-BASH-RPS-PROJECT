@@ -22,6 +22,7 @@ echo "Battle started: $game_date"
 
 player_score=0
 computer_score=0
+win_streak=0
 
 ######################################
 # 10. Terminal color variables
@@ -100,31 +101,45 @@ echo "Computer chose: $computer"
 if [[ "$player" == "$computer" ]]; then
 	echo -e "${YELLOW}It's a tie!${RESET}"
 	echo "Computer: A worthy opponent... for now."
+	win_streak=0
 
 elif [[ "$player" == "Rock" && "$computer" == "Scissors" ]]; then
 	echo "Rock crushes Scissors!"
 	echo -e "${GREEN}You win!${RESET}"
 	echo "Computer: You got lucky! My CPU was distracted."
 	((player_score++))
+	((win_streak++))
 
 elif [[ "$player" == "Paper" && "$computer" == "Rock" ]]; then
 	echo "Paper covers Rock!"
 	echo -e "${GREEN}You win!${RESET}"
 	echo "Computer: You got lucky! My CPU was distracted."
 	((player_score++))
+	((win_streak++))
 
 elif [[ "$player" == "Scissors" && "$computer" == "Paper" ]]; then
 	echo "Scissors cut Paper!"
 	echo -e "${GREEN}You win!${RESET}"
 	echo "Computer: You got lucky! My CPU was distracted."
 	((player_score++))
+	((win_streak++))
 
 else
 	echo -e "${RED}The computer wins!${RESET}"
 	echo "Computer: Imagine losing to a BASH script!"
 	((computer_score++))
-
+	win_streak=0
 fi
+
+######################################
+# 12. Win streak tracking
+######################################
+
+if [[ $win_streak -ge 3 ]]; then
+	echo -e "${GREEN}${win_streak}-WIN STREAK! THE TERMINAL FEARS YOU!${RESET}"
+fi
+
+echo "Current win streak: $win_streak"
 
 ######################################
 # 7. Display current scores
